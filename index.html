@@ -1360,7 +1360,7 @@ body{font-size:14px;}
   var cloudDialog = document.getElementById("cloud-dialog"), cloudStatus = document.getElementById("cloud-status"), cloudResult = document.getElementById("cloud-result"), cloudInput = document.getElementById("cloud-key");
   var cloudConnect = document.getElementById("cloud-connect"), cloudMigrate = document.getElementById("cloud-migrate"), cloudDisconnect = document.getElementById("cloud-disconnect");
   function cloudRequest(method, data, key) {
-    return fetch("/api/entries", {method:method, cache:"no-store", credentials:"omit", headers:{"Authorization":"Bearer "+(key||cloudKey),"Content-Type":"application/json"}, body:data===undefined?undefined:JSON.stringify(data), signal:AbortSignal.timeout(15000)}).then(async function(r){
+    return fetch("/api/entries", {method:method, cache:"no-store", credentials:"same-origin", headers:{"Authorization":"Bearer "+(key||cloudKey),"Content-Type":"application/json"}, body:data===undefined?undefined:JSON.stringify(data), signal:AbortSignal.timeout(15000)}).then(async function(r){
       var j; try{j=await r.json();}catch(e){throw new Error("배포된 API를 찾을 수 없습니다.");}
       if(!r.ok||!j.ok)throw new Error(r.status===401?"인증키를 확인해 주세요.":"서버 저장소에 연결할 수 없습니다."); return j;
     });
