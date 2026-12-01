@@ -439,7 +439,7 @@ body{font-size:14px;}
 
 <dialog id="cloud-dialog" class="cloud-panel" aria-labelledby="cloud-title">
   <h2 id="cloud-title">GPT 연동 · Cloud Archive</h2>
-  <p>GPT에서 Notion 입력함에 저장한 일기를 클라우드 저장소로 가져와 웹사이트에서 확인합니다. Vercel에 설정한 웹 전용 인증키를 입력하세요. 인증키는 페이지를 닫으면 사라집니다.</p>
+  <p>GPT 저장 API에 등록한 일기를 클라우드 저장소에서 확인합니다. Vercel에 설정한 웹 전용 인증키를 입력하세요. 인증키는 페이지를 닫으면 사라집니다.</p>
   <label for="cloud-key">웹 전용 인증키 (HARU_WEB_KEY)</label>
   <input id="cloud-key" type="password" autocomplete="off" placeholder="인증키 입력">
   <p id="cloud-result" role="status"></p>
@@ -1367,12 +1367,12 @@ body{font-size:14px;}
   }
   function applyCloud(rows, sync) {
     onData({docs:rows.map(function(row){return {id:row.id,data:function(){return row;}};}),metadata:{fromCache:false}});
-    cloudStatus.textContent=sync&&sync.state==="error"?"클라우드 연결됨 · Notion 입력함 동기화 실패. 기존 일기는 유지됩니다.":sync&&sync.state==="disabled"?"클라우드 연결됨 · Notion 입력함 설정 전입니다.":sync&&sync.state==="partial"?"클라우드 연결됨 · 일부 Notion 기록만 확인했습니다.":"클라우드 연결됨 · GPT 일기는 화면 활성화 시 또는 30초마다 확인합니다."+(sync&&sync.skipped?" 필수값이 누락된 기록 "+sync.skipped+"편은 가져오지 않았습니다.":"");
+    cloudStatus.textContent="클라우드 연결됨 · GPT 일기는 화면 활성화 시 또는 30초마다 확인합니다.";
   }
   async function refreshCloud() {
     if(!cloudKey||cloudBusy||state.saving||state.mode!=="view")return;
     var gen=cloudGeneration; cloudBusy=true;
-    try{var j=await cloudRequest("GET");if(gen===cloudGeneration&&!state.saving&&state.mode==="view")applyCloud(j.entries,j.notionSync);}
+    try{var j=await cloudRequest("GET");if(gen===cloudGeneration&&!state.saving&&state.mode==="view")applyCloud(j.entries);}
     catch(e){if(gen===cloudGeneration)cloudStatus.textContent="클라우드 동기화 실패 · 연결을 확인해 주세요. 로컬 기록으로 자동 전환하지 않습니다.";}
     finally{cloudBusy=false;}
   }
@@ -1387,7 +1387,7 @@ body{font-size:14px;}
     cloudBusy=true;cloudConnect.disabled=true;cloudResult.textContent="연결 확인 중…";
     try{var j=await cloudRequest("GET",undefined,key);cloudKey=key;cloudInput.value="";cloudGeneration++;state.local=false;state.calPlaced=false;state.selected=null;state.day=null;state.query="";$q.value="";state.error="";state.confirmDelete=false;showPane("list");
       col={doc:function(id){id=id||"e"+crypto.randomUUID();return {id:id,set:function(data){cloudGeneration++;return cloudRequest("PUT",{id:id,entry:data});},delete:function(){cloudGeneration++;return cloudRequest("DELETE",{id:id});}};}};
-      applyCloud(j.entries,j.notionSync);$new.disabled=false;$import.disabled=false;cloudUI(true);cloudResult.textContent="연결되었습니다. 이 브라우저의 기존 일기는 자동 전송하지 않았습니다.";clearInterval(cloudPoll);cloudPoll=setInterval(refreshCloud,30000);
+      applyCloud(j.entries);$new.disabled=false;$import.disabled=false;cloudUI(true);cloudResult.textContent="연결되었습니다. 이 브라우저의 기존 일기는 자동 전송하지 않았습니다.";clearInterval(cloudPoll);cloudPoll=setInterval(refreshCloud,30000);
     }catch(e){cloudResult.textContent=e.message||"연결하지 못했습니다.";}finally{cloudBusy=false;cloudConnect.disabled=false;}
   });
   cloudDisconnect.addEventListener("click",function(){if(cloudBusy||state.saving||state.mode!=="view"){cloudResult.textContent="작성 또는 저장을 먼저 마쳐 주세요.";return;}cloudKey="";cloudGeneration++;clearInterval(cloudPoll);state.selected=null;state.day=null;state.calPlaced=false;state.query="";$q.value="";state.confirmDelete=false;state.error="";showPane("list");startLocal();cloudUI(false);cloudStatus.textContent="브라우저 저장 모드 · GPT 자동 연동은 연결 후 이용할 수 있습니다.";cloudResult.textContent="로컬 모드로 전환했습니다. 서버 기록은 삭제되지 않았습니다.";});
