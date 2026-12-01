@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HARU Diary",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-DEPLOYMENT.vercel.app"
+    }
+  ],
+  "paths": {
+    "/api/gpt-save": {
+      "post": {
+        "operationId": "saveDiary",
+        "summary": "Save a dated personal diary entry",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "date",
+                  "title",
+                  "body",
+                  "mood"
+                ],
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "body": {
+                    "type": "string",
+                    "maxLength": 40000
+                  },
+                  "mood": {
+                    "type": "string",
+                    "enum": [
+                      "감사",
+                      "평온",
+                      "기쁨",
+                      "뿌듯",
+                      "설렘",
+                      "피곤",
+                      "답답",
+                      "슬픔",
+                      "불안",
+                      "아쉬움",
+                      "분노",
+                      "외로움",
+                      "사색"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved or duplicate"
+          },
+          "400": {
+            "description": "Invalid entry"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
