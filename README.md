@@ -38,3 +38,6 @@ GPT-INSTRUCTIONS.txt와 gpt-action.json은 인증된 API 호출 기능이 있는
 
 ## 개인정보
 Notion 연동은 제거했습니다. 배포 파일에는 실제 개인 일기 및 실사용 인증값을 포함하지 않습니다. 개인용 서비스이므로 GitHub 저장소의 Private 설정을 권장합니다.
+
+## 개인 전용 배포
+Vercel의 Security → Deployment Protection에서 Vercel Authentication 및 All Deployments를 선택하고, 공유 링크와 예외를 설정하지 않습니다. 노트북과 모바일에서 같은 본인 계정으로 로그인하고 HARU 웹 전용 키로 클라우드 저장소를 연결합니다. 이는 계정 기반 제한이며 물리적 기기 2대만 허용하는 기능은 아닙니다. Vercel 로그인 없이 접근하는 GPT API는 향후 별도의 안전한 인증 연동이 필요합니다. 실제 일기를 입력하기 전에 로그아웃/시크릿 모드에서 접근이 차단되는지 확인하세요.
