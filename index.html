@@ -409,6 +409,9 @@ body{font-size:14px;}
 .title::after{border-radius:2px;}
 @media(max-width:760px){.hero,.cal-grid,.page>.sheet{border-radius:10px;}.hero-copy,.hero-photo,.hero-street{border-radius:6px;}.cal-mood{border-radius:4px;}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icons/haru-192.svg">
+<style>#pwa-install[hidden]{display:none!important}</style>
 </head>
 <body data-pane="list">
 <header class="top">
@@ -418,6 +421,7 @@ body{font-size:14px;}
   </div>
   <div class="top-actions">
     <button class="btn theme-btn" id="theme-btn" type="button" aria-label="화면 테마 변경" title="화면 테마 변경"><span aria-hidden="true">◐</span></button>
+    <button class="btn" id="pwa-install" type="button" hidden>앱 설치</button>
     <button class="btn" id="cloud-btn" type="button">GPT 연동</button>
     <button class="btn" id="import-btn" type="button">파일에서 가져오기</button>
     <button class="btn primary" id="new-btn" type="button">새 일기 쓰기</button>
@@ -1434,6 +1438,15 @@ body{font-size:14px;}
   renderIndex();
   renderPage();
   startLocal();
+})();
+</script>
+<script>
+(function(){
+  var button=document.getElementById("pwa-install"), pending=null;
+  if(window.matchMedia("(display-mode: standalone)").matches)return;
+  window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();pending=event;button.hidden=false;});
+  button.addEventListener("click",async function(){if(!pending)return;var p=pending;pending=null;button.hidden=true;try{await p.prompt();await p.userChoice;}catch(e){/* Browser menu remains available. */}});
+  window.addEventListener("appinstalled",function(){pending=null;button.hidden=true;});
 })();
 </script>
 </body>
