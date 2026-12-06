@@ -48,3 +48,6 @@ Vercel의 Security → Deployment Protection에서 Vercel Authentication 및 All
 3. Vercel Production 환경변수에 SUPABASE_URL, SUPABASE_SECRET_KEY, HARU_WEB_KEY, HARU_GPT_KEY를 설정하고 재배포합니다. Secret key는 서버에서만 사용합니다. 기존 웹 인증키를 알고 있으면 그대로 사용할 수 있습니다. 레거시 service_role 키는 SUPABASE_SERVICE_ROLE_KEY로도 지원합니다.
 4. HARU의 GPT 연동에서 웹 전용 인증키를 입력하고 테스트 일기로 노트북과 모바일 동기화를 검증합니다. 기존 로컬 일기는 직접 이전을 선택한 경우에만 복사됩니다. 기존 Redis 데이터는 자동 이전하지 않습니다.
 5. Supabase Auth 이메일 로그인은 아직 구현하지 않았으며, 기존 HARU 웹 인증키 및 Vercel 접근 제한을 유지합니다. 무료 프로젝트는 장기간 활동이 없으면 일시정지될 수 있으므로 백업을 권장합니다.
+
+## Windows 데스크톱 앱 (PWA)
+Chrome 또는 Edge에서 HARU 운영 주소를 열고 브라우저의 앱 설치 메뉴 또는 화면의 앱 설치 버튼(지원 브라우저에서만 표시)을 이용합니다. 독립 창, 시작 메뉴 및 작업 표시줄 고정을 지원합니다. 서비스 워커나 오프라인 일기 캐시는 추가하지 않았으며, 기존 클라우드 인증과 저장 로직은 변경하지 않았습니다. 인터넷 연결 및 기존 HARU 인증이 필요합니다.
